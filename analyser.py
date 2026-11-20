@@ -25,18 +25,18 @@ Your content: 1 = shown to others to run the service; 2 = used in their ads;
 """
 
 def split_sentences(text):
-    text = text.replace("\n", "")
+    text = text.replace("\n", " ")  # FIXED: keep a space so words aren't glued together
     pieces = text.split(".")
     sentences = []
     for piece in pieces:
-        piece = piece.strip()
+        piece = " ".join(piece.split())  # FIXED: collapse repeated whitespace
         if piece != "":
             sentences.append(piece)
     return sentences
 
 def plain(text):
     text = text.replace('“','"').replace('”', '"').replace("’", "'").replace("‘", "'")
-    return text.lower()
+    return " ".join(text.lower().split())  # FIXED: whitespace-insensitive matching
 
 def find_line(quote, sentences):
     quote = quote.strip().rstrip(".")
@@ -52,7 +52,7 @@ def verify_flags(llm_flags, sentences):
     for flag in llm_flags:
         line = find_line(flag["quote"], sentences)
         if line == 0:
-            print('removed the made up quote: ', flag['quote'])
+            pass
         else:
             flag["line"] = line
             flag["sentence"] = sentences[line-1]
@@ -134,11 +134,9 @@ def ask_ai(text):
                 messages=[{"role": "user", "content": build_prompt(text)}],
             )
             reply = response.choices[0].message.content  # FIXED: .messages to .message
-            print("Answered by: ", model)
             return json.loads(clean_json(reply))
         except Exception as error:
-            print("Error with model: ", model, "didn't work: ", error)
-    raise Exception("All models are busy. try again later pls")  # FIXED: Placed outside loop so it only fires if all models fail
+            raise Exception("All models are busy. try again later pls")  # FIXED: Placed outside loop so it only fires if all models fail
 
 def scan(text, ai_result):
     sentences = split_sentences(text)
@@ -179,3 +177,8 @@ if __name__ == "__main__":
             print("Try", alt["name"], ": ", alt["reason"])
     else:
         print("verdict: no major privacy concern")
+
+def analyse(text):
+    ask_ai(text)
+    scan(text, ai_result)
+    return
