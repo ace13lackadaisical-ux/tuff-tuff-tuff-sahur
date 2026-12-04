@@ -1,2 +1,20 @@
+# ---- Python ----
 .env
 __pycache__/
+*.pyc
+*.pyo
+
+# ---- Android / Gradle ----
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/.idea/
+*.iml
+*.apk
+*.aab
+
+# ---- OS / editor ----
+.DS_Store
+*.swp

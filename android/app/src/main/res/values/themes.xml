@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.PrivacyReader" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#6366f1</item>
+        <item name="colorPrimaryVariant">#4f46e5</item>
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorSecondary">#f59e0b</item>
+        <item name="android:statusBarColor">#0f1220</item>
+        <item name="android:windowBackground">#0f1220</item>
+    </style>
+</resources>

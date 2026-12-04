@@ -1,4 +1,42 @@
 hejjo
+
+## How to run it
+
+```
+pip install openai python-dotenv      # one-time: install the two dependencies
+python3 server.py                     # starts the server on http://localhost:8000
+```
+
+Then open <http://localhost:8000>, paste some Terms & Conditions text, and click **Analyze**.
+You need a `.env` file containing `GEMINI_API_KEY=...` (your Google Gemini API key).
+
+## Code map (what each file does)
+
+```
+server.py            Web server + API. Serves the page and handles POST /analyze.
+analyser.py          The "brain": asks Gemini for risky sentences, then VERIFIES
+                     every quote against the real text, then scores 0-10.
+web/index.html       Page skeleton: title, text box, button, results area.
+web/style.css        Styling only (colors, layout). No logic.
+web/app.js           Browser logic: reads the box, calls the API, draws results.
+```
+
+**How the pieces talk to each other:**
+
+```
+Browser (app.js)  --POST /analyze-->  server.py  --asks-->  analyser.py (Gemini)
+      ^                                    |
+      |                                    v
+      +------------ JSON result <----------+   flags, score/10, verdict, alternatives
+```
+
+Every function in `analyser.py` and `server.py` has an `# EXPLAINER:` comment above it,
+and the web files have a short header comment, so you can read the code top-to-bottom.
+
+---
+
+## Original build flowchart
+
 Here's the build flowchart. It's organized so the **core (analyzer + API) is shared**, and only the "trigger" layer differs per platform — that's why you can start with one and add the others later without rewriting the brain.
 
 ## 1. High-level system flowchart

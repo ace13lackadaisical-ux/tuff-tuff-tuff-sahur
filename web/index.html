@@ -1,0 +1,48 @@
+<!--
+index.html — the page structure.
+
+This file is the "skeleton": it lays out the boxes on the page (title, text box,
+button, results area). It doesn't contain any logic — that's in app.js, and the
+styling is in style.css. The browser loads index.html first, which then pulls in
+the other two files.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This line makes the page scale nicely on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T&C Privacy Scanner</title>
+  <!-- Load our stylesheet (colors, spacing, layout) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- <main> is just a container that centers everything -->
+  <main class="container">
+    <!-- Header: the title and subtitle at the top -->
+    <header>
+      <h1>🛡️ T&C Privacy Scanner</h1>
+      <p class="subtitle">Paste an app's terms & conditions. See the privacy risks in plain English.</p>
+    </header>
+
+    <!-- The input area: a text box + a button -->
+    <section class="input-section">
+      <!-- id="tc-input" lets app.js find and read this text box -->
+      <textarea id="tc-input" placeholder="Paste the terms & conditions / privacy policy text here..."></textarea>
+      <div class="actions">
+        <!-- id="analyze-btn" is the button app.js listens to for clicks -->
+        <button id="analyze-btn">Analyze</button>
+        <!-- id="status" shows little messages like "Analyzing…" -->
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <!-- Empty results box. app.js fills this in and reveals it.
+         "hidden" class keeps it invisible until we have results. -->
+    <section id="results" class="results hidden"></section>
+  </main>
+
+  <!-- Load the JavaScript LAST, so the elements above already exist when it runs -->
+  <script src="app.js"></script>
+</body>
+</html>
